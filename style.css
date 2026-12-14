@@ -2089,6 +2089,11 @@ dialog::backdrop {
     font-size: 11px;
   }
 }
+@media (max-width: 510px) {
+  .links .ext {
+    display: none;
+  }
+}
 @media (max-width: 475px) {
   .citation-heading a {
     font-size: 13px;
@@ -2113,9 +2118,6 @@ dialog::backdrop {
   .links .ic:not(.ext) {
     width: 15px;
     height: 15px;
-  }
-  .links :is(.code, .models) .ext {
-    display: none;
   }
 }
 @media (max-width: 389px) {
