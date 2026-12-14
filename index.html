@@ -23,8 +23,8 @@
     <link rel="preload" href="fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/dm.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=5" />
-    <script defer src="app.js?v=4"></script>
+    <link rel="stylesheet" href="style.css?v=6" />
+    <script defer src="app.js?v=5"></script>
   </head>
   <body id="top">
     <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -74,6 +74,11 @@
       </symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></symbol>
       <symbol id="i-read" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zm0 0v6h5M9 12h6m-6 4h6" /></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2.5" />
+        <path d="M15.5 5V4.5A2.5 2.5 0 0 0 13 2H4.5A2.5 2.5 0 0 0 2 4.5V13a2.5 2.5 0 0 0 2.5 2.5H5" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
     </svg>
     <a href="#demos" class="skip">Skip to real-world demos</a>
     <header>
@@ -84,6 +89,7 @@
           <a href="#method">Method</a>
           <a href="#analysis">Memory swap</a>
           <a href="#results">Results</a>
+          <a href="#citation">Citation</a>
         </nav>
         <button class="nav-trigger" aria-label="Open navigation" aria-controls="nav" aria-expanded="false">
           <svg class="ic"><use href="#i-menu" /></svg>
@@ -118,6 +124,13 @@
           <button data-panel="abstract" aria-haspopup="dialog" class="btn outline">
             <svg class="ic"><use href="#i-read" /></svg>Abstract
           </button>
+          <a
+            class="btn outline"
+            href="https://arxiv.org/abs/2612.18403"
+            target="_blank"
+            rel="noopener noreferrer"
+            >arXiv<svg class="ic ext"><use href="#i-ext" /></svg
+          ></a>
           <a
             class="code btn"
             href="https://github.com/liujiahao2077/WorldMemory"
@@ -565,6 +578,29 @@
             <p class="note" id="protocol"></p>
           </div>
         </div>
+      </section>
+      <section id="citation" class="chapter wrap" aria-labelledby="citation-title">
+        <div class="citation-heading">
+          <div>
+            <h2 id="citation-title">Citation</h2>
+            <a href="https://arxiv.org/abs/2612.18403" target="_blank" rel="noopener noreferrer">
+              arXiv:2612.18403 <svg class="ic" aria-hidden="true"><use href="#i-ext" /></svg>
+            </a>
+          </div>
+          <button id="copy-bibtex" class="btn outline" type="button" hidden>
+            <svg class="ic" aria-hidden="true"><use href="#i-copy" /></svg>
+            <span aria-live="polite">Copy BibTeX</span>
+          </button>
+        </div>
+        <pre><code id="bibtex"><b>@misc</b>{liu2026worldmemory<wbr />unifyingrecallprediction,
+      <span>title={WorldMemory: Unifying Recall and Prediction in World Action Models},</span>
+      <span>author={<span>Jiahao Liu</span> and <span>Yupeng Zheng</span> and <span>Chaoyue Li</span> and <span>Yuhang Zheng</span> and <span>Zhongpu Xia</span> and <span>Haoran Li</span> and <span>Dongbin Zhao</span>},</span>
+      <span>year={2026},</span>
+      <span>eprint={2612.18403},</span>
+      <span>archivePrefix={arXiv},</span>
+      <span>primaryClass={cs.RO},</span>
+      <span>url={https://arxiv.org/abs/<wbr />2612.18403},</span>
+}</code></pre>
       </section>
     </main>
     <footer>

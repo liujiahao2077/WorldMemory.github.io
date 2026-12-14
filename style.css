@@ -328,7 +328,8 @@ sup {
 .chapter {
   padding-block: clamp(60px, 6.4vw, 96px);
 }
-#results {
+#results,
+#citation {
   border-top: 1px solid var(--line);
 }
 .film {
@@ -345,7 +346,8 @@ sup {
 h2 {
   font-size: clamp(42px, 4.4vw, 66px);
 }
-.section-top h2 {
+.section-top h2,
+.citation-heading h2 {
   font-size: clamp(36px, 3.3vw, 49px);
   padding-top: 0.14em;
 }
@@ -1283,12 +1285,15 @@ p {
   color: var(--ink);
   font-size: 17px;
 }
-.results-grid {
+.results-grid,
+#citation {
   display: grid;
   grid-template-columns: 26% minmax(0, 1fr);
   gap: 6%;
-  margin-top: 42px;
   align-items: start;
+}
+.results-grid {
+  margin-top: 42px;
 }
 #scores b {
   display: block;
@@ -1365,6 +1370,57 @@ td[style]::after {
   font-size: 13px;
   color: var(--muted);
   margin-top: 20px;
+}
+.citation-heading a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--blue);
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 520;
+}
+.citation-heading a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.citation-heading .ic {
+  width: 16px;
+  height: 16px;
+}
+#copy-bibtex {
+  display: flex;
+  min-width: 142px;
+  height: 41px;
+  padding: 0 14px;
+  margin-top: 24px;
+  font-size: 14px;
+}
+#citation pre {
+  margin: 0;
+  padding: clamp(16px, 2vw, 30px);
+  background: #f5f8fd;
+  border: 1px solid #e1e6ef;
+  border-radius: 14px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#bibtex {
+  display: block;
+  font: 400 clamp(13px, 1vw, 14px) / 1.8 ui-monospace, Menlo, var(--mono);
+  color: #283650;
+}
+#bibtex b {
+  color: var(--blue);
+  font-weight: 600;
+}
+#bibtex > span {
+  display: block;
+  padding-left: 4ch;
+  text-indent: -2ch;
+}
+#bibtex span span {
+  white-space: nowrap;
 }
 footer {
   border-top: 1px solid var(--line);
@@ -1551,7 +1607,8 @@ dialog::backdrop {
   .frames figcaption b {
     font-size: 17px;
   }
-  .results-grid {
+  .results-grid,
+  #citation {
     gap: 4%;
     grid-template-columns: 26% minmax(0, 1fr);
   }
@@ -1575,10 +1632,22 @@ dialog::backdrop {
   .lead {
     font-size: 16px;
   }
-  .results-grid {
+  .results-grid,
+  #citation {
     grid-template-columns: 1fr;
     gap: 22px;
+  }
+  .results-grid {
     margin-top: 30px;
+  }
+  .citation-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  #copy-bibtex {
+    margin-top: 0;
   }
   #scores {
     display: grid;
@@ -2020,7 +2089,30 @@ dialog::backdrop {
     font-size: 11px;
   }
 }
+@media (max-width: 620px) {
+  .links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: min(100%, 350px);
+    margin-inline: auto;
+  }
+  .links .btn {
+    padding-inline: 6px;
+  }
+}
 @media (max-width: 475px) {
+  .citation-heading a {
+    font-size: 13px;
+    margin-top: 6px;
+  }
+  #copy-bibtex {
+    min-width: 128px;
+    padding-inline: 9px;
+    font-size: 13px;
+  }
+  #bibtex {
+    font-size: 12px;
+  }
   .links {
     gap: 7px;
   }
@@ -2033,7 +2125,7 @@ dialog::backdrop {
     width: 15px;
     height: 15px;
   }
-  .links .ext {
+  .links :is(.code, .models) .ext {
     display: none;
   }
 }

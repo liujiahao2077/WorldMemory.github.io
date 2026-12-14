@@ -901,6 +901,29 @@
   }
   $$('[data-bench]').forEach((btn) => (btn.onclick = () => results(btn.dataset.bench)));
   results('real');
+
+  const copy = $('#copy-bibtex');
+  const bibtex = $('#bibtex');
+  let resetCopy;
+  copy.hidden = false;
+  copy.onclick = async () => {
+    const label = copy.querySelector('span');
+    clearTimeout(resetCopy);
+    try {
+      await navigator.clipboard.writeText(bibtex.textContent);
+      icon(copy, 'check');
+      label.textContent = 'Copied';
+    } catch {
+      window.getSelection().selectAllChildren(bibtex);
+      icon(copy, 'copy');
+      label.textContent = 'Text selected';
+    }
+    resetCopy = setTimeout(() => {
+      icon(copy, 'copy');
+      label.textContent = 'Copy BibTeX';
+    }, 2200);
+  };
+
   function navOpen(isOpen) {
     $('.nav-trigger').setAttribute('aria-expanded', String(isOpen));
     $('.nav-trigger').setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
