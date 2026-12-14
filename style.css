@@ -2089,17 +2089,6 @@ dialog::backdrop {
     font-size: 11px;
   }
 }
-@media (max-width: 620px) {
-  .links {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    width: min(100%, 350px);
-    margin-inline: auto;
-  }
-  .links .btn {
-    padding-inline: 6px;
-  }
-}
 @media (max-width: 475px) {
   .citation-heading a {
     font-size: 13px;
